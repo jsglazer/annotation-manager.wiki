@@ -1,1 +1,51 @@
-Welcome to the annotation-manager wiki!
+# Annotation Manager
+
+Annotate text inline in Obsidian, view all annotations in a unified sidebar, style them with custom colors, query them with Dataview, and attach bibliographic citations from BibTeX files.
+
+---
+
+## Features
+
+| Feature | Summary |
+| --- | --- |
+| **Inline annotations** | Wrap any text in `{={identifier}your note=}` to tag it |
+| **Live Preview** | Delimiters are hidden; only the annotated text is shown, optionally styled |
+| **Annotations sidebar** | All annotations vault-wide, grouped by identifier, with one-click navigation |
+| **Custom styling** | Assign font color, background color, and font size per identifier or wildcard |
+| **Citations** | Insert BibTeX citation keys from `.bib` files immediately after an annotation |
+| **Dataview integration** | Annotations exposed as a `cc` field on every note's page object |
+| **Config file** | Define identifier styles in a Markdown table in your vault |
+
+---
+
+## Quick Start
+
+1. Install **Annotation Manager** from the Obsidian community plugins browser.
+2. Write an annotation anywhere in a note:
+   ```
+   The result {={note}converges in O(n log n)=} for all inputs.
+   ```
+3. Open the sidebar via the **message-square** ribbon icon to see all annotations vault-wide.
+4. To add styling, go to **Settings → Annotation Manager → Add Identifier**.
+
+---
+
+## Wiki Pages
+
+- **[[Annotations]]** — syntax, styling, sidebar, commands
+- **[[Citations]]** — BibTeX citation workflow, settings, Zotero integration
+- **[[DataviewJS Examples]]** — querying annotations and bibliography with Dataview
+
+---
+
+## Notes
+
+- Tested with the built-in and Minimal themes only.
+- Annotations are parsed from raw Markdown and work in both Live Preview and Source Mode.
+- The `{=` and `=}` delimiters are visible in Source Mode; they are hidden in Live Preview and Reading View.
+- Avoid `=}` inside annotation text — the parser will truncate at the first one it finds.
+- Do not place annotations inside inline code or fenced code blocks.
+
+---
+
+*Written by Claude!*

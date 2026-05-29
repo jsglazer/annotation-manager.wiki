@@ -6,15 +6,16 @@ Annotate text inline in Obsidian, view all annotations in a unified sidebar, sty
 
 ## Features
 
-| Feature | Summary |
-| --- | --- |
-| **Inline annotations** | Wrap any text in `{={identifier}your note=}` to tag it |
-| **Live Preview** | Delimiters are hidden; only the annotated text is shown, optionally styled |
-| **Annotations sidebar** | All annotations vault-wide, grouped by identifier, with one-click navigation |
-| **Custom styling** | Assign font color, background color, and font size per identifier or wildcard |
-| **Citations** | Insert BibTeX citation keys from `.bib` files immediately after an annotation |
-| **Dataview integration** | Annotations exposed as a `cc` field on every note's page object |
-| **Config file** | Define identifier styles in a Markdown table in your vault |
+| Feature                  | Summary                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| **Inline annotations**   | Wrap any text in `{={Identifier}your note=}` to tag it                                               |
+| **Identifier**           | Can be parent or parent/child (e.g., math or math/calc)                                              |
+| **Live Preview**         | Delimiters are hidden; only the annotated text is shown, optionally styled                           |
+| **Annotations sidebar**  | All annotations vault-wide, grouped by identifier, with one-click navigation to the line in the note |
+| **Custom styling**       | Assign font color, background color, and font size per identifier or wildcard                        |
+| **Citations**            | Insert BibTeX citation keys from `.bib` files immediately after an annotation                        |
+| **Dataview integration** | Annotations exposed as a `cc` field on every note's page object                                      |
+| **Config file**          | Define identifier styles in a Markdown table in your vault                                           |
 
 ---
 
@@ -26,7 +27,8 @@ Annotate text inline in Obsidian, view all annotations in a unified sidebar, sty
    The result {={note}converges in O(n log n)=} for all inputs.
    ```
 3. Open the sidebar via the **message-square** ribbon icon to see all annotations vault-wide.
-4. To add styling, go to **Settings → Annotation Manager → Add Identifier**.
+	1. Alternatively you can use the command: Annotation Manager: Show annotations sidebar
+4. To add styling, go to **Settings → Annotation Manager → Add Identifier** or manage the Identifier styles in a standard Obsidian note that you specify in the plugin settings
 
 ---
 

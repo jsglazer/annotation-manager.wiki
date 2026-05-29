@@ -32,14 +32,6 @@ Annotate text inline in Obsidian, view all annotations in a unified sidebar, sty
 
 ---
 
-## Wiki Pages
-
-- **[[Annotations]]** — syntax, styling, sidebar, commands
-- **[[Citations]]** — BibTeX citation workflow, settings, Zotero integration
-- **[[DataviewJS Examples]]** — querying annotations and bibliography with Dataview
-
----
-
 ## Notes
 
 - Tested with the built-in and Minimal themes only.
@@ -47,6 +39,14 @@ Annotate text inline in Obsidian, view all annotations in a unified sidebar, sty
 - The `{=` and `=}` delimiters are visible in Source Mode; they are hidden in Live Preview and Reading View.
 - Avoid `=}` inside annotation text — the parser will truncate at the first one it finds.
 - Do not place annotations inside inline code or fenced code blocks.
+
+---
+
+## Wiki Pages
+
+- **[[Annotations]]** — syntax, styling, sidebar, commands
+- **[[Citations]]** — BibTeX citation workflow, settings, Zotero integration
+- **[[DataviewJS Examples]]** — querying annotations and bibliography with Dataview
 
 ---
 

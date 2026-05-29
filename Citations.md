@@ -7,9 +7,11 @@ Annotation Manager can attach a BibTeX citation key to any annotation. The citat
 ## Citation syntax
 
 A citation marker is placed immediately after an annotation's closing `=}`:
+> [!IMPORTANT]
+> Place curse immediately after annotation markup; do not leave a space!
 
 ```
-{={math/hot}every non-vertical line=}{=/{alderdiceWhatFuturePeace}/=}
+{={math/hot}every non-vertical line=}{=/{riceMathematicalStatisticsData2007}/=}
 ```
 
 - Format: `{=/{key}/=}` where `key` is the BibTeX entry key
@@ -23,7 +25,7 @@ A citation marker is placed immediately after an annotation's closing `=}`:
 The intended workflow uses **Zotero** with the **Better BibTeX** plugin to export references into your vault.
 
 1. **Collect references in Zotero** — add articles, books, and other sources to your Zotero library.
-2. **Install Better BibTeX** — the [Better BibTeX for Zotero](https://retorque.re/zotero-better-bibtex/) plugin generates stable, human-readable citation keys (e.g. `alderdiceWhatFuturePeace`).
+2. **Install Better BibTeX** — the [Better BibTeX for Zotero](https://retorque.re/zotero-better-bibtex/) plugin generates stable, human-readable citation keys (e.g. `riceMathematicalStatisticsData2007`).
 3. **Export to .bib** — in Zotero, right-click a collection → *Export Collection* → choose *Better BibTeX* format → save the `.bib` file into your vault's bib folder (e.g. `Meta/Bibs/ToRead.bib`).
 4. **Keep it updated** — enable *Keep updated* in the Zotero export dialog to automatically re-export whenever your Zotero collection changes.
 5. **Insert citations in Obsidian** — use the **Insert citation** command (see below).

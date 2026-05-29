@@ -3,7 +3,7 @@
 ## Syntax
 
 ```
-{={parent}annotated text=}
+{={identifier}annotated text=}
 {={parent/child}annotated text=}
 ```
 

@@ -41,6 +41,8 @@ In Source Mode, the full syntax is always visible.
 | **Toggle bracket/identifier visibility** | Show or hide the `{={id}` and `=}` delimiters in Live Preview and Reading View |
 | **Toggle bracket/identifier formatting** | Enable or disable custom colors on the bracket/identifier portion (Source Mode) |
 | **Toggle text formatting** | Enable or disable custom colors on the annotation text |
+| **Toggle citation visibility** | Show or hide citation markers `{=/{key}/=}` in Live Preview and Reading View |
+| **Insert citation** | Insert a BibTeX citation key immediately after an annotation (see [[Citations]]) |
 
 ---
 

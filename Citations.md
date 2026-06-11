@@ -39,6 +39,7 @@ Open **Settings → Annotation Manager → Bibliography**.
 | Setting | Description |
 | --- | --- |
 | **Bib files folder** | Vault-relative path to the folder containing `.bib` files (e.g. `Meta/Bibs`). **Required** before you can insert citations. |
+| **Citation color** | Font color applied to citation markers `{=/{key}/=}` including the delimiters. Leave blank to inherit the normal text color. |
 | **Show .bib files in file browser** | When enabled (default), the plugin sets Obsidian's *Show all file types* option so `.bib` files appear in the file explorer. When disabled, `.bib` files are hidden via CSS. |
 
 > **Note:** When *Show .bib files in file browser* is enabled, the plugin programmatically enables Obsidian's **Show all file types** setting. This affects all non-native file types in your vault. You may need to reopen the file explorer or restart Obsidian for the change to take effect. Clicking a `.bib` file opens a read-only in-plugin tab rather than an external application.

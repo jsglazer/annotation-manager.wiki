@@ -51,8 +51,8 @@ In Source Mode, the full syntax is always visible.
 Open via the **message-square** ribbon icon or the **Show annotations sidebar** command.
 
 - Lists every annotation in the vault, grouped by identifier
-- Each entry shows a text preview and the file + line number
-- Click any entry to open the file and jump to that annotation
+- Each entry shows the **file name** and a **three-word text preview** with line number `(n)`, indented in a two-level hierarchy under the identifier
+- Click any entry to open the file and jump directly to that annotation
 - Use **Expand All** / **Collapse All** buttons to show or hide all groups
 - Collapse state is preserved within a session
 
@@ -74,6 +74,10 @@ Open via the **message-square** ribbon icon or the **Show annotations sidebar** 
 Switch the **Identifier style source** dropdown to **Config file**, then specify a vault-relative path (default: `OccConfig.md`). Use the **Create / update config file** button to generate the file from your current settings.
 
 The plugin auto-reloads styles when the file is saved (after an 8-second idle window to avoid interrupting edits).
+
+#### Interactive color pickers (Reading Mode)
+
+Open your config file in Obsidian's **Reading Mode** to get inline color pickers. A small color swatch appears next to each hex value in the Font Color and Background Color columns. Click a swatch to open the system color picker; the chosen color is applied immediately to annotation styling and written back to the table (including the Example column) automatically.
 
 #### Config file table format
 

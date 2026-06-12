@@ -11,11 +11,11 @@ Annotate text inline in Obsidian, view all annotations in a unified sidebar, sty
 | **Inline annotations**   | Wrap any text in `{={Identifier}your note=}` to tag it                                               |
 | **Identifier**           | Can be parent or parent/child (e.g., math or math/calc)                                              |
 | **Live Preview**         | Delimiters are hidden; only the annotated text is shown, optionally styled                           |
-| **Annotations sidebar**  | All annotations vault-wide, grouped by identifier, with one-click navigation to the line in the note |
+| **Annotations sidebar**  | All annotations vault-wide, grouped by identifier; each entry shows the file name and a text preview with line number — click to jump directly to that annotation |
 | **Custom styling**       | Assign font color, background color, and font size per identifier or wildcard                        |
 | **Citations**            | Insert BibTeX citation keys from `.bib` files immediately after an annotation                        |
 | **Dataview integration** | Annotations exposed as a `cc` field on every note's page object                                      |
-| **Config file**          | Define identifier styles in a Markdown table in your vault                                           |
+| **Config file**          | Define identifier styles in a Markdown table; open the file in Reading Mode for inline color pickers |
 
 ---
 
@@ -45,6 +45,7 @@ Annotate text inline in Obsidian, view all annotations in a unified sidebar, sty
 ## Wiki Pages
 
 - **[[Annotations]]** — syntax, styling, sidebar, commands
+- **[[Configuration]]** — all settings, config file setup, and reading-mode color pickers
 - **[[Citations]]** — BibTeX citation workflow, settings, Zotero integration
 - **[[DataviewJS Examples]]** — querying annotations and bibliography with Dataview
 

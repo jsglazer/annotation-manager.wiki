@@ -1,6 +1,6 @@
 # Configuration
 
-This page covers every setting and setup option for Annotation Manager. Settings are organized into four tabs: **General**, **Annotations**, **Comments**, and **Sidebar**.
+This page covers every setting for Annotation Manager. Settings are organized into three tabs: **General**, **Annotations**, and **Comments**.
 
 ---
 
@@ -8,73 +8,34 @@ This page covers every setting and setup option for Annotation Manager. Settings
 
 1. Install **Annotation Manager** from the Obsidian community plugins browser and enable it.
 2. Open **Settings → Annotation Manager**.
-3. Choose where to define your identifier styles — in the settings UI or in a Markdown config file (see [Identifier styles](#identifier-styles) below).
+3. Add identifiers and their colors under the **Annotations** tab (see [Identifier styles](#identifier-styles) below).
 4. A link to this wiki is on the **General** tab if you need to come back to it.
+
+There is no separate config file — the settings panels are the only way to create or edit identifiers. (Older versions supported a Markdown config-file source; that option was removed, and any settings saved by an older version are migrated automatically the first time the plugin loads.)
 
 ---
 
 ## Identifier styles
 
-An **identifier** is the label inside `{={identifier}text=}`. You can assign a font color, background color, and font size to any identifier. Comments reuse the same identifier styles when tagged.
+An **identifier** is the label inside `{={identifier}text=}`. You can assign colors and a font size to any identifier. Comments reuse the same identifier styles when tagged.
 
 Identifiers can be flat (`note`) or hierarchical (`math/hot`). A wildcard (`math/*`) matches every `math/child` annotation that does not have its own specific style — specific identifiers always take precedence over wildcards.
 
-### Source: Settings UI
+### Annotations & Associated Comments grid
 
-Open **Settings → Annotation Manager → Config source** and select **Settings UI**.
+Open **Settings → Annotation Manager → Annotations**. The **Annotations & Associated Comments** grid lists every configured identifier with these columns:
 
-- Under **Add identifier**, type a name (e.g. `math/hot` or `stats`) and click **Add**.
-- Each identifier block exposes:
-  - **Font size** — any CSS value (`14px`, `1.2em`, `0.9rem`, `large`, …) or blank to inherit.
-  - **Font color** and **Background color** — click the color swatch to open the system color picker, or type a hex code (`#ff6b6b`). A live preview updates as you change values.
-  - **Remove** — deletes the identifier and its style.
-- Changes apply immediately to all open editors.
-
-### Source: Config file
-
-Open **Settings → Annotation Manager → Config source** and select **Config file**. Specify a vault-relative path for the file (default: `OccConfig.md`). Use the **Browse…** button or start typing for typeahead suggestions.
-
-#### Creating and managing the config file
-
-| Button | What it does |
+| Column | What it does |
 | --- | --- |
-| **Create / update config file** | Generates or overwrites the file from your current in-memory styles. Use this to create the file the first time or to export changes made in the Settings UI. |
-| **Reload from file** | Reads the file immediately and applies its styles. Normally the plugin auto-reloads after an 8-second idle window following a save. |
+| **Use** | Enable/disable this row without deleting it. Unchecked rows are skipped, so an exact identifier match falls back to a wildcard as if the row didn't exist. |
+| **ID** | The identifier name (`math/hot`, `math/*`, `stats`, …). |
+| **Light: Brk Fr/Bg, Text Fr/Bg** | Bracket and text colors used in the light theme. Each of the four swatches (bracket foreground, bracket background, text foreground, text background) has its own checkbox — click the swatch to open the color picker, or type a hex code; picking a color auto-enables its checkbox. |
+| **Dark: Brk Fr/Bg, Text Fr/Bg** | The same four swatches for the dark theme. |
+| **Size** | Font size as any CSS value (`14px`, `1.2em`, `0.9rem`, `large`, …), or blank to inherit. |
+| **Example** | A live preview of the identifier's current styling, updated as you change colors or size. |
+| **Del** | Deletes the row after a confirmation prompt (this cannot be undone). |
 
-#### Config file format
-
-The config file is a standard Obsidian note containing a Markdown table. Column order is fixed:
-
-```markdown
-# Annotation Manager Config
-
-Edit this table to define identifier styles. Save the file to apply changes.
-Do not use the `#` prefix for hex colors. Font size accepts any CSS value (e.g. `1.1em`, `14px`).
-
-| Identifier | Font Color | Background Color | Font Size | Example |
-| ---------- | ---------- | ---------------- | --------- | ------- |
-| math/hot   | ff6b6b     | fff0f0           | 1.1em     | <span style="color: #ff6b6b; background-color: #fff0f0; font-size: 1.1em">Example</span> |
-| math/*     | 4ecdc4     |                  |           | <span style="color: #4ecdc4">Example</span> |
-| stats      | ffd93d     | fffbe6           |           | <span style="color: #ffd93d; background-color: #fffbe6">Example</span> |
-```
-
-**Column rules:**
-- **Identifier** — flat (`note`) or hierarchical (`math/hot` or `math/*`).
-- **Font Color / Background Color** — six-character hex without the `#` prefix (`ff6b6b`, not `#ff6b6b`). Leave blank to inherit.
-- **Font Size** — any CSS length or keyword (`1.1em`, `14px`, `0.9rem`, `large`). Leave blank to inherit.
-- **Example** — auto-generated by the plugin. Do not edit this column manually.
-
-When the file is saved, the plugin reloads styles after an 8-second idle window and updates the Example column automatically.
-
-#### Interactive color pickers (Reading Mode)
-
-Open your config file in Obsidian's **Reading Mode** (`Ctrl/Cmd + E` to toggle). A small color swatch appears next to each hex value in the Font Color and Background Color columns:
-
-1. Click a swatch — the system color picker opens.
-2. Choose a color and confirm.
-3. The annotation styling updates immediately and the new hex value (and updated Example column) is written back to the markdown file automatically.
-
-> **Tip:** Use Reading Mode as your primary interface for adjusting colors. Switch back to Editing Mode only when you need to add or remove rows, change identifiers, or edit font sizes.
+To add a new identifier, use the **Add identifier** field below the grid — type a name (e.g. `math/hot` or `stats`) and click **Add**. Changes apply immediately to all open editors.
 
 ---
 
@@ -90,31 +51,29 @@ Open **Settings → Annotation Manager → Comments**.
 | **Comments formatting** | Apply the comment's tag color to the comment text |
 | **Auto-inherit adjacent tag** | When the **Add comment** command runs immediately after an annotation (no space), skip the identifier picker and inherit that annotation's tag instead of prompting |
 
-### Comment delimiter / Comment content colors
+### Comments (unassociated) grid
 
-Below the toggles, two color blocks (each with **Light theme** / **Dark theme** sections) let you set a fixed fore/background color, independent of tag color:
+Below the toggles, the **Comments (unassociated)** grid sets bracket and text colors (foreground/background, each with its own enable checkbox) for **light** and **dark** themes, independent of any tag color:
 
-- **Comment delimiter** — colors the `{@`/`@}` characters themselves when brackets are shown.
-- **Comment content** — colors comment text when no tag color resolves (untagged comments, or comments not immediately adjacent to an annotation). This is what makes **Comments formatting** visibly do something even for untagged comments.
+- **Brk** — colors the `{@`/`@}` characters themselves when brackets are shown.
+- **Text** — colors comment text when no tag color resolves (untagged comments, or comments not immediately adjacent to an annotation). This is what makes **Comments formatting** visibly do something even for untagged comments.
+
+A live **Example** column shows the current styling.
 
 See [[Comments]] for the full syntax and tag-inheritance rules.
 
-> 📷 **Screenshot placeholder:** the Comments settings tab, showing toggles plus the Comment delimiter / Comment content color blocks.
-
 ---
 
-## Sidebar settings
+## General tab
 
-Open **Settings → Annotation Manager → Sidebar**.
+Open **Settings → Annotation Manager → General**.
 
-Both the Annotations and Comments sidebars share an identical toggle-button panel at the bottom: `SB` switches between the two sidebars, and `A-F` / `B-V` / `B-F` (annotations) and `C-V` / `C-F` / `B-V` / `B-F` (comments) fire the corresponding visibility/formatting commands directly — hover any button to see its full command name.
+The General tab has links to this wiki and to the GitHub Issues page, plus two color grids that used to live on a separate Sidebar tab:
 
-| Color block | Applies to |
+| Section | What it controls |
 | --- | --- |
-| **Sidebar button colors** (Light/Dark theme) | Enabled/disabled text and background colors for every toggle button except `SB`, reflecting whether that button's function is currently on or off |
-| **SB flash colors** (Light/Dark theme) | Color briefly flashed on the `SB` button when clicked, before it switches sidebars |
-
-> 📷 **Screenshot placeholder:** the Sidebar settings tab, showing the button color pickers and the toggle-button panel it controls.
+| **Sidebar Format Options** | Colors for the sidebar toggle buttons (`A-F`, `B-V`, `B-F`, `C-V`, `C-F`), separately for **On** and **Off** states and for light/dark themes. Each swatch has its own enable checkbox, plus a live **Example** column. When the current note has no annotations or comments, every button (including `SB`) turns a fixed grey instead of using these colors, to signal there's nothing to toggle. |
+| **SB flash colors** | The color briefly flashed on the `SB` button when clicked, before it switches between the Annotations and Comments sidebars — separate values for light and dark themes. |
 
 ---
 
